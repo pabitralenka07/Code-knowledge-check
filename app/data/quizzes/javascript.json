@@ -1,0 +1,145 @@
+{
+  "id": "javascript",
+  "title": "JavaScript Fundamentals",
+  "description": "Check your grasp of types, equality, array methods, scope, promises, and safe DOM manipulation.",
+  "passMark": 70,
+  "timeLimitSec": 360,
+  "questions": [
+    {
+      "id": "js-1",
+      "text": "What is logged to the console when this snippet runs?",
+      "code": "console.log(typeof null);",
+      "options": [
+        { "id": "a", "text": "\"object\"" },
+        { "id": "b", "text": "\"null\"" },
+        { "id": "c", "text": "\"undefined\"" },
+        { "id": "d", "text": "\"boolean\"" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Due to a longstanding quirk from JavaScript's first implementation, typeof null evaluates to \"object\"."
+    },
+    {
+      "id": "js-2",
+      "text": "Which operator checks both value and type without performing type coercion?",
+      "options": [
+        { "id": "a", "text": "==" },
+        { "id": "b", "text": "===" },
+        { "id": "c", "text": "=" },
+        { "id": "d", "text": "!=" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Strict equality (===) returns false if the operands have different types instead of coercing them."
+    },
+    {
+      "id": "js-3",
+      "text": "What does Array.prototype.map() return?",
+      "code": "const nums = [1, 2, 3];\nconst doubled = nums.map((n) => n * 2);",
+      "options": [
+        { "id": "a", "text": "A new array containing the transformed elements" },
+        { "id": "b", "text": "undefined after mutating the original array" },
+        { "id": "c", "text": "Only the elements that return true" },
+        { "id": "d", "text": "A single summed number" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "map() creates and returns a new array by calling the callback on every element without mutating the source array."
+    },
+    {
+      "id": "js-4",
+      "text": "Which property safely inserts untrusted text into a DOM element without parsing HTML?",
+      "options": [
+        { "id": "a", "text": "innerHTML" },
+        { "id": "b", "text": "outerHTML" },
+        { "id": "c", "text": "textContent" },
+        { "id": "d", "text": "insertAdjacentHTML" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "textContent treats the value strictly as plain text, preventing cross-site scripting (XSS) injection."
+    },
+    {
+      "id": "js-5",
+      "text": "What happens when you try to reassign a variable declared with const?",
+      "code": "const count = 1;\ncount = 2;",
+      "options": [
+        { "id": "a", "text": "count becomes 2 silently" },
+        { "id": "b", "text": "A TypeError is thrown at runtime" },
+        { "id": "c", "text": "count stays 1 with no error" },
+        { "id": "d", "text": "count becomes undefined" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Reassigning a const binding throws a TypeError in JavaScript."
+    },
+    {
+      "id": "js-6",
+      "text": "Which value does the expression [10, 20, 30].at(-1) return?",
+      "options": [
+        { "id": "a", "text": "10" },
+        { "id": "b", "text": "30" },
+        { "id": "c", "text": "undefined" },
+        { "id": "d", "text": "-1" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Array.prototype.at(-1) indexes from the end of the array, returning the last item (30)."
+    },
+    {
+      "id": "js-7",
+      "text": "What keyword can only be used inside an async function (or top-level module) to pause until a Promise settles?",
+      "options": [
+        { "id": "a", "text": "yield" },
+        { "id": "b", "text": "await" },
+        { "id": "c", "text": "defer" },
+        { "id": "d", "text": "resolve" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "await suspends execution of the async function until the awaited Promise fulfills or rejects."
+    },
+    {
+      "id": "js-8",
+      "text": "Why does fetch() NOT reject its Promise on an HTTP 404 or 500 response?",
+      "options": [
+        { "id": "a", "text": "fetch() only rejects on network failures or aborted requests; check response.ok" },
+        { "id": "b", "text": "fetch() automatically retries 404 responses until they succeed" },
+        { "id": "c", "text": "fetch() converts HTTP 404 into null" },
+        { "id": "d", "text": "fetch() only supports HTTP 200" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "fetch() resolves with a Response object for any HTTP status; you must check response.ok or response.status."
+    },
+    {
+      "id": "js-9",
+      "text": "What is logged by this code?",
+      "code": "const user = { name: 'Ada' };\nconst { name, role = 'guest' } = user;\nconsole.log(name, role);",
+      "options": [
+        { "id": "a", "text": "Ada undefined" },
+        { "id": "b", "text": "Ada guest" },
+        { "id": "c", "text": "undefined guest" },
+        { "id": "d", "text": "ReferenceError" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Object destructuring uses the default value 'guest' because user.role is undefined."
+    },
+    {
+      "id": "js-10",
+      "text": "Which method stops an event from bubbling up to ancestor elements?",
+      "options": [
+        { "id": "a", "text": "event.preventDefault()" },
+        { "id": "b", "text": "event.stopPropagation()" },
+        { "id": "c", "text": "event.cancelBubble()" },
+        { "id": "d", "text": "event.returnValue = true" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "event.stopPropagation() halts further propagation in the capturing or bubbling phase without canceling default browser actions."
+    },
+    {
+      "id": "js-11",
+      "text": "Which value is truthy in JavaScript?",
+      "options": [
+        { "id": "a", "text": "0" },
+        { "id": "b", "text": "\"\"" },
+        { "id": "c", "text": "[]" },
+        { "id": "d", "text": "NaN" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "All objects in JavaScript, including empty arrays ([]) and empty objects ({}), are truthy."
+    }
+  ]
+}

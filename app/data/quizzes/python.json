@@ -1,0 +1,144 @@
+{
+  "id": "python",
+  "title": "Python 3 Basics",
+  "description": "Review Python data structures, list comprehensions, functions, exceptions, and typing.",
+  "passMark": 70,
+  "timeLimitSec": 360,
+  "questions": [
+    {
+      "id": "py-1",
+      "text": "What is the output of this Python snippet?",
+      "code": "items = [10, 20, 30, 40]\nprint(items[1:3])",
+      "options": [
+        { "id": "a", "text": "[10, 20, 30]" },
+        { "id": "b", "text": "[20, 30]" },
+        { "id": "c", "text": "[20, 30, 40]" },
+        { "id": "d", "text": "[10, 20]" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "List slicing [start:stop] includes the start index (1) and excludes the stop index (3)."
+    },
+    {
+      "id": "py-2",
+      "text": "Which built-in Python collection is immutable once created?",
+      "options": [
+        { "id": "a", "text": "list" },
+        { "id": "b", "text": "dict" },
+        { "id": "c", "text": "tuple" },
+        { "id": "d", "text": "set" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A tuple is an ordered, immutable sequence, whereas lists, dicts, and sets can be modified in place."
+    },
+    {
+      "id": "py-3",
+      "text": "How do you safely read a key from a dictionary with a fallback value when the key might not exist?",
+      "options": [
+        { "id": "a", "text": "data.get('score', 0)" },
+        { "id": "b", "text": "data['score', 0]" },
+        { "id": "c", "text": "data.find('score', 0)" },
+        { "id": "d", "text": "data.fetch('score')" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "dict.get(key, default) returns the default value instead of raising a KeyError when the key is missing."
+    },
+    {
+      "id": "py-4",
+      "text": "What does the 'with' statement guarantee when opening a file?",
+      "code": "with open(\"notes.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()",
+      "options": [
+        { "id": "a", "text": "The file is automatically closed when leaving the block, even on exceptions" },
+        { "id": "b", "text": "The file is created if it does not exist" },
+        { "id": "c", "text": "The file is locked across the whole network" },
+        { "id": "d", "text": "The file is parsed as JSON automatically" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Context managers ensure cleanup (__exit__) runs reliably when the block finishes or raises an exception."
+    },
+    {
+      "id": "py-5",
+      "text": "Which expression creates a list of squares for even numbers from 0 to 5?",
+      "options": [
+        { "id": "a", "text": "[n * n for n in range(6) if n % 2 == 0]" },
+        { "id": "b", "text": "[n * n if n % 2 == 0 for n in range(6)]" },
+        { "id": "c", "text": "(n * n for n in range(6) if n % 2 == 0)" },
+        { "id": "d", "text": "{n * n for n in range(6) if n % 2 == 0}" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Square brackets produce a list comprehension, and filtering clauses go after the for clause."
+    },
+    {
+      "id": "py-6",
+      "text": "Why is using a mutable list as a default function argument discouraged?",
+      "code": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket",
+      "options": [
+        { "id": "a", "text": "Default argument objects are created once at function definition and shared across calls" },
+        { "id": "b", "text": "Python raises a SyntaxError when a list is a default parameter" },
+        { "id": "c", "text": "Lists cannot be appended to inside a function" },
+        { "id": "d", "text": "It forces the function to run asynchronously" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Default values are evaluated once when def executes, so mutating a default list persists across calls; use None instead."
+    },
+    {
+      "id": "py-7",
+      "text": "What is the difference between '==' and 'is' in Python?",
+      "options": [
+        { "id": "a", "text": "== compares values; 'is' checks whether two references point to the exact same object" },
+        { "id": "b", "text": "'is' compares values; == checks memory addresses" },
+        { "id": "c", "text": "They are identical for all types" },
+        { "id": "d", "text": "'is' only works on integers" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "== tests value equality (__eq__), while 'is' tests object identity (commonly used for None checks)."
+    },
+    {
+      "id": "py-8",
+      "text": "What does enumerate(['a', 'b']) yield on each iteration?",
+      "options": [
+        { "id": "a", "text": "(index, value) pairs starting at 0" },
+        { "id": "b", "text": "(value, index) pairs starting at 1" },
+        { "id": "c", "text": "Only the indices" },
+        { "id": "d", "text": "A dictionary mapping values to indices" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "enumerate() yields (index, element) tuples, defaulting the starting index to 0."
+    },
+    {
+      "id": "py-9",
+      "text": "Which operator performs integer floor division in Python 3?",
+      "options": [
+        { "id": "a", "text": "/" },
+        { "id": "b", "text": "//" },
+        { "id": "c", "text": "%" },
+        { "id": "d", "text": "**" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "// performs floor division (e.g. 7 // 2 == 3), whereas / always produces a float."
+    },
+    {
+      "id": "py-10",
+      "text": "Why should SQL queries in sqlite3 use '?' placeholders instead of f-strings?",
+      "options": [
+        { "id": "a", "text": "Parameterized queries prevent SQL injection by separating SQL structure from data" },
+        { "id": "b", "text": "f-strings are not supported in Python 3.11+" },
+        { "id": "c", "text": "Placeholders automatically encrypt the database file" },
+        { "id": "d", "text": "sqlite3 cannot run SELECT queries without them" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Parameterized placeholders bind values safely as data rather than executable SQL syntax."
+    },
+    {
+      "id": "py-11",
+      "text": "In Python 3.10+, what does the type annotation 'int | None' mean?",
+      "options": [
+        { "id": "a", "text": "Bitwise OR of two types at runtime" },
+        { "id": "b", "text": "The value can be either an int or None" },
+        { "id": "c", "text": "The value must be a non-zero integer" },
+        { "id": "d", "text": "A tuple containing an int and None" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "X | Y is union type syntax equivalent to Optional[X] when combined with None."
+    }
+  ]
+}

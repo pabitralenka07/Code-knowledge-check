@@ -1,0 +1,143 @@
+{
+  "id": "html",
+  "title": "HTML5 Essentials",
+  "description": "Test your understanding of semantic elements, forms, attributes, and accessibility in HTML5.",
+  "passMark": 70,
+  "timeLimitSec": 300,
+  "questions": [
+    {
+      "id": "html-1",
+      "text": "Which HTML element represents the dominant main content of a document's body?",
+      "options": [
+        { "id": "a", "text": "<main>" },
+        { "id": "b", "text": "<section>" },
+        { "id": "c", "text": "<article>" },
+        { "id": "d", "text": "<div class=\"main\">" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The <main> landmark element wraps the unique primary content of the document body."
+    },
+    {
+      "id": "html-2",
+      "text": "Which attribute makes an <img> element accessible to screen readers when the image conveys meaning?",
+      "options": [
+        { "id": "a", "text": "title" },
+        { "id": "b", "text": "alt" },
+        { "id": "c", "text": "aria-placeholder" },
+        { "id": "d", "text": "caption" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The alt attribute provides alternative text read by assistive technologies and shown if loading fails."
+    },
+    {
+      "id": "html-3",
+      "text": "How do you explicitly associate a <label> with an <input> element?",
+      "code": "<label ???=\"email\">Email</label>\n<input id=\"email\" type=\"email\">",
+      "options": [
+        { "id": "a", "text": "name" },
+        { "id": "b", "text": "target" },
+        { "id": "c", "text": "for" },
+        { "id": "d", "text": "rel" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Setting the label's for attribute to match the input's id links them for focus and screen readers."
+    },
+    {
+      "id": "html-4",
+      "text": "Which <button> type prevents a button inside a <form> from submitting the form by default?",
+      "options": [
+        { "id": "a", "text": "type=\"button\"" },
+        { "id": "b", "text": "type=\"submit\"" },
+        { "id": "c", "text": "type=\"none\"" },
+        { "id": "d", "text": "type=\"action\"" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A <button> inside a form defaults to type=\"submit\", so type=\"button\" is needed for non-submitting buttons."
+    },
+    {
+      "id": "html-5",
+      "text": "Which element is best suited for grouping related radio buttons with a shared caption?",
+      "options": [
+        { "id": "a", "text": "<ul> and <li>" },
+        { "id": "b", "text": "<fieldset> and <legend>" },
+        { "id": "c", "text": "<figure> and <figcaption>" },
+        { "id": "d", "text": "<details> and <summary>" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "<fieldset> groups form controls semantically and <legend> provides the group label."
+    },
+    {
+      "id": "html-6",
+      "text": "What does the defer attribute do on an external <script> tag?",
+      "code": "<script src=\"app.js\" defer></script>",
+      "options": [
+        { "id": "a", "text": "Runs the script before HTML parsing starts" },
+        { "id": "b", "text": "Downloads in parallel and executes in order after HTML parsing finishes" },
+        { "id": "c", "text": "Prevents the script from ever running on mobile devices" },
+        { "id": "d", "text": "Caches the script permanently in localStorage" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "defer downloads the script without blocking HTML parsing and runs it in document order before DOMContentLoaded."
+    },
+    {
+      "id": "html-7",
+      "text": "Which heading element should appear at the top level to represent the main title of a page?",
+      "options": [
+        { "id": "a", "text": "<h1>" },
+        { "id": "b", "text": "<h6>" },
+        { "id": "c", "text": "<head>" },
+        { "id": "d", "text": "<title>" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "<h1> is the highest-level visible document heading, while <title> sets the browser tab title inside <head>."
+    },
+    {
+      "id": "html-8",
+      "text": "Which attribute ensures a link opens in a new tab without giving the new page access to window.opener?",
+      "options": [
+        { "id": "a", "text": "target=\"_blank\" rel=\"noopener\"" },
+        { "id": "b", "text": "target=\"_self\" rel=\"nofollow\"" },
+        { "id": "c", "text": "target=\"_new\" rel=\"canonical\"" },
+        { "id": "d", "text": "download=\"blank\"" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "rel=\"noopener\" (implied in modern browsers with _blank, explicit for clarity) blocks window.opener access."
+    },
+    {
+      "id": "html-9",
+      "text": "Which input type triggers built-in browser validation for a web address?",
+      "options": [
+        { "id": "a", "text": "type=\"text\"" },
+        { "id": "b", "text": "type=\"url\"" },
+        { "id": "c", "text": "type=\"link\"" },
+        { "id": "d", "text": "type=\"href\"" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "<input type=\"url\"> validates URL syntax and surfaces an appropriate virtual keyboard on mobile."
+    },
+    {
+      "id": "html-10",
+      "text": "Which element defines a header cell in an HTML data table?",
+      "options": [
+        { "id": "a", "text": "<td>" },
+        { "id": "b", "text": "<th>" },
+        { "id": "c", "text": "<tr>" },
+        { "id": "d", "text": "<caption>" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "<th> marks a table header cell and helps screen readers associate column or row labels with data cells."
+    },
+    {
+      "id": "html-11",
+      "text": "What is the purpose of the <!DOCTYPE html> declaration at the top of an HTML file?",
+      "options": [
+        { "id": "a", "text": "It imports the default browser stylesheet" },
+        { "id": "b", "text": "It instructs the browser to render the page in standards mode" },
+        { "id": "c", "text": "It declares the UTF-8 character encoding" },
+        { "id": "d", "text": "It enables JavaScript ES modules" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "<!DOCTYPE html> triggers HTML5 standards mode instead of legacy quirks mode."
+    }
+  ]
+}

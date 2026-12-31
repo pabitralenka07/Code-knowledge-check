@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeQuiz — Coding Knowledge Check</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" id="brand-btn" class="brand-btn">CodeQuiz</button>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button type="button" id="nav-home-btn" class="nav-btn">Quizzes</button>
+        <button type="button" id="nav-dashboard-btn" class="nav-btn hidden">Dashboard</button>
+        <button type="button" id="nav-auth-btn" class="nav-btn">Log in</button>
+        <span id="nav-user-badge" class="user-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="nav-btn hidden">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <div id="global-alert" class="alert hidden" role="alert"></div>
+    <div id="polite-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- Home / Quiz Picker Screen -->
+    <section id="screen-home" class="screen" aria-labelledby="home-heading">
+      <div class="hero">
+        <h1 id="home-heading" tabindex="-1">Coding Quizzes</h1>
+        <p class="subtitle">
+          Pick a topic, answer one question at a time, and get server-verified timing and scores.
+        </p>
+      </div>
+      <div id="quiz-list" class="quiz-grid"></div>
+    </section>
+
+    <!-- Question & Feedback Screen -->
+    <section id="screen-question" class="screen hidden" aria-labelledby="question-heading">
+      <div class="quiz-meta-bar">
+        <div>
+          <span id="quiz-active-title" class="quiz-badge"></span>
+          <span id="quiz-progress" class="progress-text" role="status"></span>
+        </div>
+        <div class="timers" aria-hidden="true">
+          <span id="elapsed-display" class="timer-pill" role="timer" aria-live="off">00:00</span>
+          <span id="countdown-display" class="timer-pill hidden" role="timer" aria-live="off"></span>
+        </div>
+      </div>
+
+      <progress id="progress-bar-fill" class="progress-track" max="100" value="0" aria-hidden="true"></progress>
+
+      <article class="card question-card">
+        <fieldset id="options-fieldset" class="options-fieldset">
+          <legend class="question-legend">
+            <h2 id="question-heading" class="question-text" tabindex="-1"></h2>
+          </legend>
+
+          <pre id="question-code-block" class="code-block hidden"><code id="question-code"></code></pre>
+
+          <div id="options-container" class="options-list"></div>
+        </fieldset>
+
+        <p class="keyboard-hint">Tip: Press keys 1–4 to answer, Enter for Next.</p>
+
+        <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+          <p id="feedback-status" class="feedback-status"></p>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+          <div class="feedback-actions">
+            <button type="button" id="next-question-btn" class="btn btn-primary">
+              Next question
+            </button>
+          </div>
+        </div>
+
+        <div id="answer-retry-box" class="retry-box hidden">
+          <button type="button" id="retry-answer-btn" class="btn btn-secondary">
+            Retry submitting answer
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen hidden" aria-labelledby="result-heading">
+      <article class="card result-card">
+        <h1 id="result-heading" tabindex="-1">Quiz Complete</h1>
+        <p id="result-quiz-title" class="subtitle"></p>
+
+        <div id="result-verdict" class="verdict-banner"></div>
+
+        <dl class="stats-grid">
+          <div class="stat-item">
+            <dt>Score</dt>
+            <dd id="result-score"></dd>
+          </div>
+          <div class="stat-item">
+            <dt>Percentage</dt>
+            <dd id="result-percentage"></dd>
+          </div>
+          <div class="stat-item">
+            <dt>Time Taken</dt>
+            <dd id="result-time"></dd>
+          </div>
+          <div class="stat-item">
+            <dt>Pass Mark</dt>
+            <dd id="result-pass-mark"></dd>
+          </div>
+        </dl>
+
+        <div id="result-guest-cta" class="guest-cta hidden">
+          <p>Taking quizzes as a guest? Log in or create an account to save this score to your dashboard.</p>
+          <button type="button" id="result-login-btn" class="btn btn-secondary">
+            Log in to save your score
+          </button>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="retry-quiz-btn" class="btn btn-primary">Retry quiz</button>
+          <button type="button" id="choose-quiz-btn" class="btn btn-secondary">Choose another quiz</button>
+          <button type="button" id="share-result-btn" class="btn btn-secondary">Share result</button>
+        </div>
+
+        <div id="share-fallback" class="share-fallback hidden">
+          <p id="share-preview" class="share-preview"></p>
+          <div class="share-links">
+            <a id="share-x-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              Share on X
+            </a>
+            <a id="share-linkedin-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              Share on LinkedIn
+            </a>
+            <button type="button" id="copy-share-btn" class="btn btn-secondary">Copy text</button>
+          </div>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Login / Register Screen -->
+    <section id="screen-auth" class="screen hidden" aria-labelledby="auth-heading">
+      <article class="card auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button type="button" id="tab-login" class="tab-btn active" role="tab" aria-selected="true">
+            Log in
+          </button>
+          <button type="button" id="tab-register" class="tab-btn" role="tab" aria-selected="false">
+            Create account
+          </button>
+        </div>
+
+        <h1 id="auth-heading" tabindex="-1">Log in</h1>
+        <p id="auth-subtitle" class="subtitle">
+          Sign in to save your quiz attempts and track progress on your dashboard.
+        </p>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="auth-username">Username</label>
+            <input
+              id="auth-username"
+              name="username"
+              type="text"
+              required
+              minlength="3"
+              maxlength="30"
+              autocomplete="username"
+              aria-describedby="username-help"
+            >
+            <small id="username-help" class="field-help">
+              3–30 characters: ASCII letters, numbers, and underscores (_).
+            </small>
+          </div>
+
+          <div class="field-group">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              required
+              minlength="10"
+              maxlength="128"
+              autocomplete="current-password"
+              aria-describedby="password-help"
+            >
+            <small id="password-help" class="field-help">
+              10–128 characters.
+            </small>
+          </div>
+
+          <div id="auth-error" class="alert hidden" role="alert"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="auth-submit-btn" class="btn btn-primary">Log in</button>
+            <button type="button" id="auth-cancel-btn" class="btn btn-secondary">Back to quizzes</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <!-- Dashboard Screen -->
+    <section id="screen-dashboard" class="screen hidden" aria-labelledby="dashboard-heading">
+      <div class="dashboard-header">
+        <div>
+          <h1 id="dashboard-heading" tabindex="-1">Your Dashboard</h1>
+          <p id="dashboard-summary" class="subtitle"></p>
+        </div>
+        <button type="button" id="dashboard-new-quiz-btn" class="btn btn-primary">
+          Take a quiz
+        </button>
+      </div>
+
+      <section class="card dashboard-section" aria-labelledby="best-scores-heading">
+        <h2 id="best-scores-heading">Best Scores by Quiz</h2>
+        <div id="best-scores-grid" class="best-scores-grid"></div>
+      </section>
+
+      <section class="card dashboard-section" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Score Progress Over Time (%)</h2>
+        <div id="chart-container" class="chart-container"></div>
+        <div id="chart-legend" class="chart-legend"></div>
+      </section>
+
+      <section class="card dashboard-section" aria-labelledby="history-heading">
+        <h2 id="history-heading">Past Attempts</h2>
+        <div class="table-wrap">
+          <table class="attempts-table">
+            <thead>
+              <tr>
+                <th scope="col">Quiz</th>
+                <th scope="col">Date</th>
+                <th scope="col">Score</th>
+                <th scope="col">Percent</th>
+                <th scope="col">Time</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody id="attempts-tbody"></tbody>
+          </table>
+        </div>
+        <div id="pagination-controls" class="pagination hidden">
+          <button type="button" id="page-prev-btn" class="btn btn-secondary">Previous</button>
+          <span id="page-info" class="page-info" role="status"></span>
+          <button type="button" id="page-next-btn" class="btn btn-secondary">Next</button>
+        </div>
+      </section>
+
+      <section class="card dashboard-section danger-zone" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Account &amp; Privacy</h2>
+        <p>
+          Deleting your account permanently removes your profile and all saved quiz attempts from the database.
+        </p>
+        <div class="danger-actions">
+          <button type="button" id="delete-account-btn" class="btn btn-danger">
+            Delete account
+          </button>
+        </div>
+        <div id="delete-confirm-box" class="delete-confirm hidden" role="region" aria-label="Confirm account deletion">
+          <p>Are you sure? This permanently deletes your account and all saved scores.</p>
+          <div class="danger-actions">
+            <button type="button" id="confirm-delete-btn" class="btn btn-danger">
+              Yes, delete everything
+            </button>
+            <button type="button" id="cancel-delete-btn" class="btn btn-secondary">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

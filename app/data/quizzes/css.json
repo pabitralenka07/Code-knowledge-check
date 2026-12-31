@@ -1,0 +1,142 @@
+{
+  "id": "css",
+  "title": "CSS3 Layout & Styling",
+  "description": "Practice selectors, box model rules, Flexbox, Grid, custom properties, and responsive design.",
+  "passMark": 70,
+  "timeLimitSec": 300,
+  "questions": [
+    {
+      "id": "css-1",
+      "text": "What does box-sizing: border-box; do to an element's width and height?",
+      "options": [
+        { "id": "a", "text": "Includes padding and border inside the declared width and height" },
+        { "id": "b", "text": "Includes margin inside the declared width and height" },
+        { "id": "c", "text": "Removes all borders from the element" },
+        { "id": "d", "text": "Forces the element to shrink to its text content" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "With border-box, padding and border are accounted for within the specified width and height."
+    },
+    {
+      "id": "css-2",
+      "text": "Which selector has the highest specificity?",
+      "options": [
+        { "id": "a", "text": ".card .title" },
+        { "id": "b", "text": "#main-header" },
+        { "id": "c", "text": "header h1" },
+        { "id": "d", "text": "h1.title" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "An ID selector (#main-header) has higher specificity (1,0,0) than classes or element selectors."
+    },
+    {
+      "id": "css-3",
+      "text": "In Flexbox, which property aligns items along the main axis?",
+      "code": ".row {\n  display: flex;\n  ???: space-between;\n}",
+      "options": [
+        { "id": "a", "text": "align-items" },
+        { "id": "b", "text": "justify-content" },
+        { "id": "c", "text": "flex-wrap" },
+        { "id": "d", "text": "place-self" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "justify-content distributes flex items along the main axis, while align-items aligns along the cross axis."
+    },
+    {
+      "id": "css-4",
+      "text": "How do you reference a CSS custom property named --accent?",
+      "options": [
+        { "id": "a", "text": "color: $accent;" },
+        { "id": "b", "text": "color: var(--accent);" },
+        { "id": "c", "text": "color: prop(--accent);" },
+        { "id": "d", "text": "color: env(accent);" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The var() function reads the value of a CSS custom property such as --accent."
+    },
+    {
+      "id": "css-5",
+      "text": "Which unit in CSS Grid represents a fraction of the remaining available space in the grid container?",
+      "options": [
+        { "id": "a", "text": "rem" },
+        { "id": "b", "text": "fr" },
+        { "id": "c", "text": "vw" },
+        { "id": "d", "text": "ch" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The fr (fraction) unit allocates a proportional share of the free space in a grid track."
+    },
+    {
+      "id": "css-6",
+      "text": "Which pseudo-class matches an element only when it receives keyboard focus rather than every mouse click?",
+      "options": [
+        { "id": "a", "text": ":hover" },
+        { "id": "b", "text": ":focus-visible" },
+        { "id": "c", "text": ":active" },
+        { "id": "d", "text": ":checked" }
+      ],
+      "correctOptionId": "b",
+      "explanation": ":focus-visible applies focus rings when the browser determines focus should be visibly indicated, such as keyboard navigation."
+    },
+    {
+      "id": "css-7",
+      "text": "What does the rem unit scale relative to?",
+      "options": [
+        { "id": "a", "text": "The parent element's font size" },
+        { "id": "b", "text": "The root (<html>) element's font size" },
+        { "id": "c", "text": "The browser viewport height" },
+        { "id": "d", "text": "The device pixel ratio" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "rem stands for root em, always relative to the font-size of the root <html> element."
+    },
+    {
+      "id": "css-8",
+      "text": "Which media query detects that the user prefers a dark color theme at the OS or browser level?",
+      "options": [
+        { "id": "a", "text": "@media (color-theme: dark)" },
+        { "id": "b", "text": "@media (prefers-color-scheme: dark)" },
+        { "id": "c", "text": "@media (dark-mode: true)" },
+        { "id": "d", "text": "@media (theme: night)" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "prefers-color-scheme queries the user's light or dark appearance preference."
+    },
+    {
+      "id": "css-9",
+      "text": "Which property adds space *inside* an element's border, between the border and its content?",
+      "options": [
+        { "id": "a", "text": "margin" },
+        { "id": "b", "text": "padding" },
+        { "id": "c", "text": "gap" },
+        { "id": "d", "text": "outline-offset" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "padding creates inner spacing inside the border, whereas margin creates outer spacing outside the border."
+    },
+    {
+      "id": "css-10",
+      "text": "What happens when two vertical margins of adjacent block elements meet in normal flow?",
+      "options": [
+        { "id": "a", "text": "They always add together" },
+        { "id": "b", "text": "They collapse into the larger of the two margins" },
+        { "id": "c", "text": "Both margins become zero" },
+        { "id": "d", "text": "They turn into padding" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Margin collapsing merges adjacent vertical block margins into a single margin equal to the larger value."
+    },
+    {
+      "id": "css-11",
+      "text": "Which media feature lets you disable or tone down animations for users sensitive to motion?",
+      "options": [
+        { "id": "a", "text": "prefers-reduced-motion: reduce" },
+        { "id": "b", "text": "animation-mode: static" },
+        { "id": "c", "text": "transition-preference: none" },
+        { "id": "d", "text": "reduced-fps: true" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "@media (prefers-reduced-motion: reduce) lets stylesheets honor the user's reduced-motion accessibility setting."
+    }
+  ]
+}
